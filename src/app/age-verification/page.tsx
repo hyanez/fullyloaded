@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
-// Where visitors go if they are under 18 or don't want to enter.
+// Where visitors go if they are under 21 or don't want to enter.
 const LEAVE_URL = "https://www.google.com";
 
 // Pill buttons: min-h 56, Inter 700 13px uppercase. Hover = surface fill + 40% red border + underline.
@@ -73,9 +73,9 @@ export default async function AgeVerificationPage({ searchParams }: PageProps<"/
           <span aria-hidden="true" className="h-0.5 w-12 rounded-pill bg-accent" />
 
           <div className="flex flex-col gap-3">
-            <h1 className="font-display text-title text-balance text-text">Are you 18 or older?</h1>
+            <h1 className="font-display text-title text-balance text-text">Are you 21 or older?</h1>
             <p className="text-small text-muted">
-              This website contains adult content. By entering, you confirm that you are at least 18
+              This website contains adult content. By entering, you confirm that you are at least 21
               years of age.
             </p>
           </div>
