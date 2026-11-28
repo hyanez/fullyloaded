@@ -19,12 +19,25 @@ export function describedBy(id: string, { hint, error }: { hint?: boolean; error
   return ids || undefined;
 }
 
+/**
+ * Visible "*" after a required field's label. Hidden from screen readers: the control's
+ * `required` / `aria-required` already announces it, and the form says what "*" means.
+ */
+export function RequiredMark() {
+  return (
+    <span aria-hidden="true" className="text-accent">
+      {" *"}
+    </span>
+  );
+}
+
 /** Visible label + control + optional hint + error ("!" + reason, never color alone). */
 export function Field({
   id,
   label,
   hint,
   error,
+  required = false,
   gap = "gap-2",
   children,
 }: {
@@ -33,6 +46,8 @@ export function Field({
   label: string;
   hint?: ReactNode;
   error?: string;
+  /** Shows the required mark. The control itself still needs `required` + `aria-required`. */
+  required?: boolean;
   gap?: "gap-2" | "gap-3";
   children: ReactNode;
 }) {
@@ -40,6 +55,7 @@ export function Field({
     <div className={`flex flex-col ${gap}`}>
       <label htmlFor={id} className="text-label font-bold uppercase text-muted">
         {label}
+        {required ? <RequiredMark /> : null}
       </label>
       {children}
       {hint ? (

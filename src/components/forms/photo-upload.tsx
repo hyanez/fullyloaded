@@ -17,6 +17,7 @@ export function PhotoUpload({
   label,
   hint,
   error,
+  required = false,
   onChange,
   onProblem,
   onBusyChange,
@@ -25,6 +26,8 @@ export function PhotoUpload({
   label: string;
   hint: string;
   error?: string;
+  /** Shows the required mark on the label. */
+  required?: boolean;
   /** Called with the compressed files whenever the set changes. */
   onChange: (files: File[]) => void;
   /** Called with a reason when picked files were skipped, or undefined when a pick was clean. */
@@ -107,7 +110,7 @@ export function PhotoUpload({
         : `JPG, PNG or HEIC, up to ${MAX_PHOTOS} photos`;
 
   return (
-    <Field id={id} label={label} hint={hint} error={error} gap="gap-3">
+    <Field id={id} label={label} hint={hint} error={error} required={required} gap="gap-3">
       <div className="relative">
         <input
           ref={inputRef}

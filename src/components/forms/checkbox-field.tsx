@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { describedBy, FieldError } from "./field";
+import { describedBy, FieldError, RequiredMark } from "./field";
 
 // Native checkbox, never preselected. `label` is the control's accessible name (and clickable);
 // `children` is supporting copy announced as its description. The 20px box follows Figma 771:776.
@@ -51,7 +51,10 @@ export function CheckboxField({
           </svg>
         </span>
         <div className="flex min-w-0 flex-1 flex-col gap-3 text-small text-muted">
-          <label htmlFor={id}>{label}</label>
+          <label htmlFor={id}>
+            {label}
+            <RequiredMark />
+          </label>
           {children ? <div id={descriptionId} className="flex flex-col gap-3">{children}</div> : null}
         </div>
       </div>

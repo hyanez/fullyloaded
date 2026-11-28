@@ -13,6 +13,8 @@ import {
   validateEvent,
   validateName,
   validatePhotos,
+  validateRole,
+  ROLE_OPTIONS,
 } from "@/lib/apply-validation";
 import { CheckboxField } from "@/components/forms/checkbox-field";
 import { controlClass, describedBy, Field } from "@/components/forms/field";
@@ -26,7 +28,7 @@ type FieldKey = ApplyField;
 type Errors = Partial<Record<FieldKey, string>>;
 
 const fieldId = (key: FieldKey) => `apply-${key}`;
-const FIELD_ORDER: FieldKey[] = ["name", "email", "dob", "event", "photos", "consent"];
+const FIELD_ORDER: FieldKey[] = ["name", "email", "dob", "event", "role", "photos", "consent"];
 
 function LegalLink({ href, children }: { href: string; children: React.ReactNode }) {
   // New tab so a half-filled form isn't lost while someone reads the policy.
@@ -72,6 +74,7 @@ export function ApplyForm({
       dob: validateDob(dob),
       // With no events to choose from the select is disabled; that is reported separately below.
       event: eventsReady ? validateEvent(String(data.get("event") ?? "")) : undefined,
+      role: validateRole(String(data.get("role") ?? "")),
       photos: photosBusy ? "Your photos are still being prepared. Try again in a moment." : validatePhotos(photos),
       consent: validateConsent(data.get("consent") === "on"),
     };
@@ -139,7 +142,11 @@ export function ApplyForm({
       onSubmit={handleSubmit}
       className="flex w-full flex-col gap-5 rounded-panel border border-line bg-surface p-6 shadow-panel md:gap-6 md:p-8 lg:w-145 lg:shrink-0"
     >
-      <Field id={fieldId("name")} label="Name" error={errors.name}>
+      <p className="text-small text-muted">
+        All fields are required<span aria-hidden="true"> (marked <span className="text-accent">*</span>)</span>.
+      </p>
+
+      <Field id={fieldId("name")} label="Name" error={errors.name} required>
         <input
           id={fieldId("name")}
           name="name"
@@ -155,7 +162,7 @@ export function ApplyForm({
         />
       </Field>
 
-      <Field id={fieldId("email")} label="Email Address" error={errors.email}>
+      <Field id={fieldId("email")} label="Email Address" error={errors.email} required>
         <input
           id={fieldId("email")}
           name="email"
@@ -171,7 +178,7 @@ export function ApplyForm({
         />
       </Field>
 
-      <Field id={fieldId("dob")} label="Date of Birth" error={errors.dob}>
+      <Field id={fieldId("dob")} label="Date of Birth" error={errors.dob} required>
         <input
           id={fieldId("dob")}
           name="dob"
@@ -196,6 +203,7 @@ export function ApplyForm({
         id={fieldId("event")}
         label="Event"
         error={errors.event}
+        required
         hint={
           eventsStatus === "error"
             ? "We couldn't load the event list. Please try again later."
@@ -239,9 +247,42 @@ export function ApplyForm({
         </div>
       </Field>
 
+      <Field id={fieldId("role")} label="Role" error={errors.role} required>
+        <div className="relative">
+          <select
+            id={fieldId("role")}
+            name="role"
+            defaultValue=""
+            required
+            aria-required="true"
+            aria-invalid={errors.role ? true : undefined}
+            aria-describedby={describedBy(fieldId("role"), { error: Boolean(errors.role) })}
+            onChange={() => setError("role", undefined)}
+            className={`${controlClass} appearance-none pr-10`}
+          >
+            <option value="" disabled className="bg-input text-muted">
+              Select one
+            </option>
+            {ROLE_OPTIONS.map((option) => (
+              <option key={option.value} value={option.value} className="bg-input text-text">
+                {option.label}
+              </option>
+            ))}
+          </select>
+          <Image
+            src="/icons/chevron-down.svg"
+            alt=""
+            width={16}
+            height={16}
+            className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2"
+          />
+        </div>
+      </Field>
+
       <PhotoUpload
         id={fieldId("photos")}
         label="Photos"
+        required
         hint="Include a clear photo of your face and a shirtless photo."
         error={errors.photos}
         onChange={(files) => {

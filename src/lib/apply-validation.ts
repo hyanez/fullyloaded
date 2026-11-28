@@ -21,7 +21,7 @@ export const ACCEPTED_IMAGE_TYPES = ["image/jpeg", "image/png"];
 export const SOURCE_IMAGE_TYPES = [...ACCEPTED_IMAGE_TYPES, "image/heic", "image/heif"];
 
 /** Form fields an error can point at. */
-export type ApplyField = "name" | "email" | "dob" | "event" | "photos" | "consent";
+export type ApplyField = "name" | "email" | "dob" | "event" | "role" | "photos" | "consent";
 
 /** What POST /api/apply returns to the browser. */
 export type ApplyResponse =
@@ -72,6 +72,20 @@ export function validateDob(value: string, now = new Date()): string | undefined
 
 export function validateEvent(value: string): string | undefined {
   if (!value) return "Select the event you're applying to.";
+}
+
+/** Who someone is applying as. `value` is sent to the server; `label` is shown and written to the sheet. */
+export const ROLE_OPTIONS = [
+  { value: "top", label: "Top" },
+  { value: "cumdump", label: "Cumdump" },
+] as const;
+
+export function roleLabel(value: string): string | undefined {
+  return ROLE_OPTIONS.find((option) => option.value === value)?.label;
+}
+
+export function validateRole(value: string): string | undefined {
+  if (!roleLabel(value)) return "Choose whether you're applying as a Top or a Cumdump.";
 }
 
 /** Checks one picked photo before it is compressed. */

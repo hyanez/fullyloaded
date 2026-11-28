@@ -2,6 +2,7 @@ import {
   type ApplyField,
   type ApplyResponse,
   dobToIso,
+  roleLabel,
   UNDERAGE_MESSAGE,
   validateConsent,
   validateDob,
@@ -9,6 +10,7 @@ import {
   validateEvent,
   validateName,
   validatePhotos,
+  validateRole,
 } from "@/lib/apply-validation";
 import { dayKey, getUpcomingEvents } from "@/lib/events";
 
@@ -31,6 +33,7 @@ const SCRIPT_FIELD_ERRORS: Record<string, ApplyField> = {
   INVALID_DOB: "dob",
   UNDERAGE: "dob",
   INVALID_EVENT: "event",
+  INVALID_ROLE: "role",
   WAIVER_REQUIRED: "consent",
   INVALID_PHOTOS: "photos",
   INVALID_PHOTO_TYPE: "photos",
@@ -80,6 +83,7 @@ export async function POST(request: Request) {
   const email = text("email");
   const dob = text("dob");
   const eventId = text("event");
+  const role = text("role");
   const consent = data.get("consent") === "on";
   const photos = data.getAll("photos").filter((value): value is File => value instanceof File);
 
@@ -89,6 +93,7 @@ export async function POST(request: Request) {
     ["email", "INVALID_EMAIL", validateEmail(email)],
     ["dob", dobProblem === UNDERAGE_MESSAGE ? "UNDERAGE" : "INVALID_DOB", dobProblem],
     ["event", "INVALID_EVENT", validateEvent(eventId)],
+    ["role", "INVALID_ROLE", validateRole(role)],
     ["photos", "INVALID_PHOTOS", validatePhotos(photos)],
     ["consent", "WAIVER_REQUIRED", validateConsent(consent)],
   ];
@@ -114,6 +119,7 @@ export async function POST(request: Request) {
     email,
     dob: dobToIso(dob),
     event: { id: event.uniqueId, name: event.title ?? event.uniqueId, date: dayKey(event.date) },
+    role: roleLabel(role), // "Top" or "Cumdump"
     waiverAccepted: true,
     waiverAcceptedAt: waiverTime(text("waiverAcceptedAt"), now),
     photos: await Promise.all(
