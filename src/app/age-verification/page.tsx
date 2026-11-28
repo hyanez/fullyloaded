@@ -19,13 +19,13 @@ const buttonBase =
 /**
  * Age gate (Figma "age-verification" 404:860): backdrop photo at 15%, centered stage glow and
  * the verification card. `src/proxy.ts` sends unverified visitors here with `?next=`; the
- * "I am 18+" form posts to /api/age-verification, which sets the age cookie and continues there. Works without JavaScript.
+ * "I am 21+" form posts to /api/age-verification, which sets the age cookie and continues there. Works without JavaScript.
  *
  * Deviations from the Figma frame (guide wins):
  * - The "I accept cookies and the privacy policy" checkbox is left out: consent is never
  *   preselected and never bundled with age confirmation, and the only cookie is strictly
  *   necessary. A note links the Terms and Privacy Policy instead.
- * - "Leave" is full opacity (60% reads as disabled) with a muted control boundary; "I am 18+"
+ * - "Leave" is full opacity (60% reads as disabled) with a muted control boundary; "I am 21+"
  *   is ivory on `action-aa` (ivory on accent fails AA); both are 56px tall at the guide's
  *   button type, stacked below 768px.
  * - Body copy is `text-small` (Figma 14px); the note and footer use `text-muted` instead of
@@ -87,7 +87,7 @@ export default async function AgeVerificationPage({ searchParams }: PageProps<"/
               Leave
             </a>
             <button type="submit" className={`${buttonBase} border-action-aa bg-action-aa text-text`}>
-              I am 18+
+              I am 21+
             </button>
           </form>
 

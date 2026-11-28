@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { AGE_COOKIE, AGE_COOKIE_MAX_AGE, AGE_COOKIE_VALUE, safeNextPath } from "@/lib/age-gate";
 
-// POST /api/age-verification — the "I am 18+" form posts here as a plain HTML form. Sets the age
+// POST /api/age-verification — the "I am 21+" form posts here as a plain HTML form. Sets the age
 // cookie and answers with a 303 to the page the visitor asked for, so the browser stores the
 // cookie and then does a full page load that `src/proxy.ts` sees as verified. Lives under /api
 // so the proxy never intercepts the POST itself. Works without JavaScript.

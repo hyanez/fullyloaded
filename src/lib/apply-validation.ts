@@ -2,7 +2,7 @@
 // same rules can run in the browser now and again on the server when submission is wired up.
 // Each returns an error reason, or undefined when the value is valid.
 
-export const MIN_AGE = 18; // Site and events are 18+.
+export const MIN_AGE = 21; // Site and events are 21+.
 export const UNDERAGE_MESSAGE = `You must be ${MIN_AGE} or older to apply.`;
 export const MIN_PHOTOS = 1; // TODO: confirm with owner (previously one face + one shirtless photo)
 export const MAX_PHOTOS = 4; // Guide: upload area takes a maximum of four photos.

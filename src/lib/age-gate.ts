@@ -4,7 +4,7 @@
 export const AGE_GATE_PATH = "/age-verification";
 
 /**
- * Set once a visitor confirms they are 18+. Strictly necessary (it only remembers that answer),
+ * Set once a visitor confirms they are 21+. Strictly necessary (it only remembers that answer),
  * so it needs no cookie consent; it must still be listed in the Privacy Policy.
  */
 export const AGE_COOKIE = "fl_age_verified";
