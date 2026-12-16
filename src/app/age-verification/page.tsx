@@ -106,7 +106,7 @@ export default async function AgeVerificationPage({ searchParams }: PageProps<"/
       </main>
 
       <footer className="container relative flex flex-col items-center gap-2 pb-8 text-utility text-muted md:flex-row md:justify-between">
-        <p>© 2026 Fully Loaded. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} Fully Loaded NYC LLC. All rights reserved.</p>
         <p>Respect • Discretion • Music</p>
       </footer>
     </div>

@@ -36,10 +36,13 @@ export function Footer() {
         </div>
 
         {/* TODO: make the year dynamic; legal copy is as supplied in Figma. */}
-        <p className="text-small text-muted">
-          © 2026 Fully Loaded. All rights reserved. FL complies with all State, Local, Federal Law
-          and does not discriminate against anyone in a protected class.
-        </p>
+        <div className="flex flex-col gap-2">
+  <p className="text-small text-muted">
+    © {new Date().getFullYear()} Fully Loaded NYC LLC. All rights reserved. FL complies with
+    all State, Local, Federal Law and does not discriminate against anyone in a protected
+    class.
+  </p>
+</div>
       </div>
     </footer>
   );
