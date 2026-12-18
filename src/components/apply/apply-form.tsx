@@ -283,7 +283,7 @@ export function ApplyForm({
         id={fieldId("photos")}
         label="Photos"
         required
-        hint="Include a clear photo of your face and a shirtless photo."
+        hint="Include a clear photo of your face and your sexy photos."
         error={errors.photos}
         onChange={(files) => {
           setPhotos(files);
