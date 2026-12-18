@@ -364,6 +364,8 @@ export function ApplyForm({
         </p>
       ) : null}
 
+      <p className="text-small text-muted">You must be 21+ to apply. Valid ID is checked at the door.</p>
+
       <button
         type="submit"
         disabled={!consented || submitState === "submitting"}
